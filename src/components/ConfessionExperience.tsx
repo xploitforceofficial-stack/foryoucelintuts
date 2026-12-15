@@ -50,9 +50,14 @@ export function ConfessionExperience() {
   };
 
   const handleToggleAudio = () => {
+    if (!audioStarted) {
+      audioEngine.startMusic();
+      setAudioStarted(true);
+      setIsMuted(false);
+      return;
+    }
     const muted = audioEngine.toggleMute();
     setIsMuted(muted);
-    setAudioStarted(true);
   };
 
   const goToStage = (next: Stage, sfx: "open" | "transition" | "celebrate" = "transition") => {
